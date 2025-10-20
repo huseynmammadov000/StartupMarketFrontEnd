@@ -1,6 +1,6 @@
 
-import AboutImage from "@assets/about/about-image-2-dark.png"//
-import AboutImage1 from "@assets/about/about-image-2-dark.png"//
+import AboutImage from "@assets/about/invest.jpg"//
+import AboutImage1 from "@assets/about/invest.jpg"//
 
 const AboutSectionTwo = () => {
   return (

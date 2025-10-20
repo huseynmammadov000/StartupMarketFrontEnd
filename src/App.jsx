@@ -3,6 +3,7 @@ import {
   Route,
   Routes,
   Navigate,
+  useLocation,
 } from "react-router-dom";
 import { useLoading } from "../LoadingContext";
 import Header from "./header/Header";
@@ -31,14 +32,22 @@ import Radar from "./investor/Radar";
 import Portfolio from "./investor/Portfolio";
 import NotificationPage from "./notification/NotificationPage";
 import NotificationDetail from "./notification/NotificationDetail";
+import { useFetchWithAuth } from "./utils/fetchWithAuth";
+import jsonData from "../src/baseUrl.json"; //
+import DefaultProfilePicture from "../src/assets/default-profile-picture.png"; //
 
 function App() {
   const { setLoading } = useLoading();
   const [isModalOpen, setIsModalOpen] = useState(false);
-
+  const { setUserProfile } = useAuthStore();
+  const [count, setCount] = useState(0);
+  const baseUrl = jsonData.url;
   const handleModalClose = () => {
     setIsModalOpen(false); // Modal'ı kapatma fonksiyonu
   };
+
+  const location = useLocation();
+  const [profileUrl, setProfileUrl] = useState();
 
   useEffect(() => {
     // setLoading(true);
@@ -46,12 +55,54 @@ function App() {
   }, [setLoading]);
 
   const { role, isTokenExpired, isAuthenticated } = useAuthStore();
-  console.log("isAuthenticated:", isAuthenticated);
-  console.log("isTokenExpired:", isTokenExpired());
+  const { fetchWithAuth } = useFetchWithAuth();
 
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        if (isAuthenticated && !isTokenExpired()) {
+          const res = await fetchWithAuth("/Profile/get-profile", {
+            method: "GET",
+          });
+          const data = await res.json();
+
+          const imageUrl = data.profileUrl
+            ? `${baseUrl.slice(0, -4)}/uploads/${
+                data.profileUrl
+              }?t=${new Date().getTime()}`
+            : null;
+
+          setUserProfile({ ...data, imageUrl });
+          setProfileUrl(imageUrl);
+          console.log("Im", imageUrl);
+        }
+      } catch (err) {
+        console.error("Profile fetch error:", err);
+      }
+    };
+
+    fetchProfile();
+  }, [isAuthenticated]);
+
+  useEffect(() => {
+    const fetchNotificationCount = async () => {
+      try {
+        if (isAuthenticated && !isTokenExpired()) {
+          const res = await fetchWithAuth("/Notification/notification-count", {
+            method: "GET",
+          });
+          const data = await res.json();
+          setCount(data);
+        }
+      } catch (err) {
+        console.error("Profile fetch error:", err);
+      }
+    };
+    fetchNotificationCount();
+  }, [location.pathname]);
   return (
     <>
-      <Header />
+      <Header profileUrl={profileUrl} notificationCount={count} />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/signup" element={<SignUp />} />
@@ -68,7 +119,6 @@ function App() {
         <Route path="/startups" element={<Startups />} />
         <Route path="/investors" element={<Investors />} />
         {/* <Route path="/edit-startup/:id" element={<EditStartupPage/>}/> */}
-   
         <Route
           path="/notification/:id"
           element={

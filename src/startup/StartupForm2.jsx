@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Select from "react-select";
 import StartupDateForm from "./StartupDateForm";//
 
 const StartupForm2 = ({categoryPhase,categoryEmployeeCount,categorySector,formData,setFormData,isActiveStartup,setIsActiveStartup,handleYesClick,handleNoClick}) => {
 
+  console.log("Is",isActiveStartup);
   return (
     <div> <div className="grid grid-cols-1 md:grid-rows-1 mt-5 gap-8 w-full">
     <label
@@ -122,47 +123,42 @@ const StartupForm2 = ({categoryPhase,categoryEmployeeCount,categorySector,formDa
       setFormData={setFormData}
     />
 
-    <div className="flex flex-row mb-20">
-      <span
-        onClick={handleYesClick}
-        className={`${
-          isActiveStartup
-            ? "pointer-events-none text-primary"
-            : "text-dark dark:text-white"
-        } cursor-pointer font-semibold mx-4`}
-      >
-        Yes
-      </span>
+   <div className="flex flex-row mb-20 items-center">
+  <span
+    onClick={handleYesClick}
+    className={`cursor-pointer font-semibold mx-4 ${
+      isActiveStartup ? "text-primary" : "text-dark dark:text-white"
+    }`}
+  >
+    Yes
+  </span>
 
+  <div
+    onClick={() => setIsActiveStartup(!isActiveStartup)}
+    className="flex cursor-pointer items-center"
+  >
+    <div className="relative">
+      <div className="h-4 w-10 rounded-full bg-[#1D2144] shadow-inner"></div>
       <div
-        onClick={() =>
-          setIsActiveStartup(!isActiveStartup)
-        }
-        className="flex cursor-pointer items-center"
+        className={`absolute left-0 top-[-3px] flex h-5 w-5 items-center justify-center rounded-full bg-primary transition-transform duration-200 ${
+          isActiveStartup ? "translate-x-0" : "translate-x-full"
+        }`}
       >
-        <div className="relative">
-          <div className="h-4 w-10 rounded-full bg-[#1D2144] shadow-inner"></div>
-          <div
-            className={`${
-              isActiveStartup ? "" : "translate-x-full"
-            } absolute left-0 top-[-3px] flex h-5 w-5 items-center justify-center rounded-full bg-primary transition`}
-          >
-            <span className="h-3 w-3 rounded-full bg-white"></span>
-          </div>
-        </div>
+        <span className="h-3 w-3 rounded-full bg-white"></span>
       </div>
-
-      <span
-        onClick={handleNoClick}
-        className={`${
-          isActiveStartup
-            ? "text-dark dark:text-white"
-            : "pointer-events-none text-primary"
-        } cursor-pointer font-semibold mx-4`}
-      >
-        No
-      </span>
     </div>
+  </div>
+
+  <span
+    onClick={handleNoClick}
+    className={`cursor-pointer font-semibold mx-4 ${
+      !isActiveStartup ? "text-primary" : "text-dark dark:text-white"
+    }`}
+  >
+    No
+  </span>
+</div>
+
   </div></div>
   )
 }

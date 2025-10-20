@@ -1,6 +1,6 @@
 import SectionTitle from "../common/SectionTitle";//
 
-import AboutImage from "@assets/about/sAbout.png"//
+import AboutImage from "@assets/about/about.jpg"//
 // import AboutImage2 from "@assets/about/about.jpg"
 
 const checkIcon = (

@@ -1,32 +1,34 @@
-import closeIcon from "@assets/close.png";//
-import errorIcon from "@assets/error.png";//
-import successIcon from "@assets/checkmark.png";//
-import { useEffect, useState } from "react";//
-import DefaultStartupPicture from "@assets/no-image.jpg";//
-import { toast } from "react-toastify";//
+import closeIcon from "@assets/close.png"; //
+import errorIcon from "@assets/error.png"; //
+import successIcon from "@assets/checkmark.png"; //
+import { useEffect, useState } from "react"; //
+import DefaultStartupPicture from "@assets/no-image.jpg"; //
+import { toast } from "react-toastify"; //
 // import { useLoading } from "../../LoadingContext";//
 
-
-
-import { useFetchWithAuth } from "../utils/fetchWithAuth";//
-import StartupPhoto from "./StartupPhoto";//
-import useSaveStartupPhoto from "./hooks/useSaveStartupPhoto";//
-import FileUploadModal from "../modals/FileUploadModal";//
-import StartupForm1 from "./StartupForm1";//
-import StartupForm2 from "./StartupForm2";//
+import { useFetchWithAuth } from "../utils/fetchWithAuth"; //
+import StartupPhoto from "./StartupPhoto"; //
+import useSaveStartupPhoto from "./hooks/useSaveStartupPhoto"; //
+import FileUploadModal from "../modals/FileUploadModal"; //
+import StartupForm1 from "./StartupForm1"; //
+import StartupForm2 from "./StartupForm2"; //
+import { useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 const CreateStartup = () => {
-//   const { setLoading } = useLoading();
+  //   const { setLoading } = useLoading();
   const [startupId, setStartupId] = useState();
   const { fetchWithAuth } = useFetchWithAuth();
   const [image, setImage] = useState(DefaultStartupPicture);
   const [files, setFiles] = useState([]);
   const [prevFiles, setPrevFiles] = useState([]);
+  const [userId, setUserId] = useState();
   const [isSocialMedias, setIsSocialMedias] = useState(false);
   const [categoryPhase, setCategoryPhase] = useState([]);
   const [categoryEmployeeCount, setCategoryEmployeeCount] = useState([]);
   const [categorySector, setCategorySector] = useState([]);
   const { savePhoto } = useSaveStartupPhoto({ fetchWithAuth, startupId });
+  const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
     startupName: "",
@@ -66,6 +68,12 @@ const CreateStartup = () => {
   }, [isActiveStartup]);
 
   const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const Id = localStorage.getItem("UserId");
+
+    setUserId(Id);
+  }, []);
 
   const handleClose = () => {
     setModalOpen(false);
@@ -148,6 +156,8 @@ const CreateStartup = () => {
             padding: "10px",
           },
         });
+
+        navigate(`/user-startups/${userId}`);
       }
     } catch (error) {
       toast.error(error.message, {

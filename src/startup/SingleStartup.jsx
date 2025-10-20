@@ -66,11 +66,11 @@ const SingleStartup = ({
         }).format(date);
         setStartDate(formattedDate);
       } else {
-        console.error("Geçersiz tarih formatı:", startupStartDate);
-        setStartDate("Geçersiz Tarih");
+        console.error("Invalid Date :", startupStartDate);
+        setStartDate("Invalid Date");
       }
     } else {
-      setStartDate("Tarih Bulunamadı");
+      setStartDate("Date not found");
     }
   }, [startupStartDate]);
 

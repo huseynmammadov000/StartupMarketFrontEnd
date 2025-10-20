@@ -1,21 +1,21 @@
-import { Link, useNavigate } from "react-router-dom";//
+import { Link, useNavigate } from "react-router-dom"; //
 
-import { useState } from "react";//
-import { toast } from "react-toastify";//
-import jsonData from "../baseUrl.json";//
-import { useAuthStore } from "../store/authStore";//
+import { useState } from "react"; //
+import { toast } from "react-toastify"; //
+import jsonData from "../baseUrl.json"; //
+import { useAuthStore } from "../store/authStore"; //
 
 const baseUrl = jsonData.url;
 
 import warnIcon from "@assets/warnIcon.png";
-import closeIcon from "@assets/close.png"
+import closeIcon from "@assets/close.png";
 import errorIcon from "@assets/error.png";
 import successIcon from "@assets/checkmark.png";
 import Svg1 from "./Svg1";
 import Svg2 from "./Svg2";
 const SignIn = () => {
   const [isEmail, setIsEmail] = useState(true);
-  const {login} = useAuthStore();
+  const { login } = useAuthStore();
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -24,42 +24,40 @@ const SignIn = () => {
   });
 
   const handleSignIn = async (event) => {
-    event.preventDefault()
+    event.preventDefault();
     let errorMessage = null;
 
-    if (!formData.usernameOrEmail) errorMessage = isEmail?"Email is required":"Username is required";
+    if (!formData.usernameOrEmail)
+      errorMessage = isEmail ? "Email is required" : "Username is required";
     else if (!formData.password) errorMessage = "Password is required";
 
-    console.log("Salma");
+    toast(errorMessage, {
+      position: "top-center",
+      autoClose: 4000,
+      closeOnClick: true,
+      draggable: true,
+      icon: (
+        <img src={warnIcon} alt="Warning" style={{ width: 20, height: 20 }} />
+      ),
+      closeButton: (
+        <img
+          src={closeIcon}
+          alt="Close"
+          className="absolute top-2 right-2 cursor-pointer"
+          style={{ width: 20, height: 20 }}
+        />
+      ),
+      style: {
+        backgroundColor: "#101820",
+        color: "#FFF",
+        fontWeight: "bold",
+        padding: "10px",
+      },
+    });
 
-     toast(errorMessage, {
-          position: "top-center",
-          autoClose: 4000,
-          closeOnClick: true,
-          draggable: true,
-          icon: (
-            <img src={warnIcon} alt="Warning" style={{ width: 20, height: 20 }} />
-          ),
-          closeButton: (
-            <img
-              src={closeIcon}
-              alt="Close"
-              className="absolute top-2 right-2 cursor-pointer"
-              style={{ width: 20, height: 20 }}
-            />
-          ),
-          style: {
-            backgroundColor: "#101820",
-            color: "#FFF",
-            fontWeight: "bold",
-            padding: "10px",
-          },
-    
-        });
-    
-        if (errorMessage !== null) return;
+    if (errorMessage !== null) return;
 
-  try {
+    try {
       const response = await fetch(`${baseUrl}/Auth/login`, {
         method: "POST",
         headers: {
@@ -69,7 +67,7 @@ const SignIn = () => {
       });
 
       if (!response.ok) {
-        toast(errorMessage, {
+        toast("Incorrect username, email, or password ", {
           position: "top-center",
           autoClose: 4000,
           closeOnClick: true,
@@ -89,12 +87,13 @@ const SignIn = () => {
           },
         });
       } else {
-
         const data = await response.json();
         console.log(data);
-        const { accessToken, refreshToken } = data;
+        const { accessToken, refreshToken, role, id } = data;
 
-        login(accessToken, refreshToken, formData.role);
+       
+
+        login(accessToken, refreshToken, role, id);
 
         toast("Login Successfull", {
           position: "top-center",
@@ -127,7 +126,7 @@ const SignIn = () => {
         navigate("/");
       }
     } catch (error) {
-      toast.error(error.message, {
+      toast.error("Incorrect username, email, or password", {
         position: "top-center",
         autoClose: 4000,
         closeOnClick: true,
@@ -140,13 +139,13 @@ const SignIn = () => {
           />
         ),
         closeButton: (
-            <img
-              src={closeIcon}
-              alt="Close"
-              className="absolute top-2 right-2 cursor-pointer"
-              style={{ width: 20, height: 20 }}
-            />
-          ),
+          <img
+            src={closeIcon}
+            alt="Close"
+            className="absolute top-2 right-2 cursor-pointer"
+            style={{ width: 20, height: 20 }}
+          />
+        ),
         style: {
           backgroundColor: "#101820",
           color: "#FFF",
@@ -155,8 +154,9 @@ const SignIn = () => {
         },
       });
     }
-
   };
+
+  
   return (
     <>
       <section className="relative z-10 overflow-hidden pb-16 pt-36 md:pb-20 lg:pb-28 lg:pt-[180px]">
@@ -167,10 +167,10 @@ const SignIn = () => {
                 <h3 className="mb-3 text-center text-2xl font-bold text-black dark:text-white sm:text-3xl">
                   Sign in to your account
                 </h3>
-                <p className="mb-11 text-center text-base font-medium text-body-color">
+                {/* <p className="mb-11 text-center text-base font-medium text-body-color">
                   Login to your account for a faster checkout.
-                </p>
-                <button className="border-stroke dark:text-body-color-dark dark:shadow-two mb-6 flex w-full items-center justify-center rounded-sm border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-none transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-transparent dark:bg-[#2C303B] dark:hover:border-primary dark:hover:bg-primary/5 dark:hover:text-primary dark:hover:shadow-none">
+                </p> */}
+                {/* <button className="border-stroke dark:text-body-color-dark dark:shadow-two mb-6 flex w-full items-center justify-center rounded-sm border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-none transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-transparent dark:bg-[#2C303B] dark:hover:border-primary dark:hover:bg-primary/5 dark:hover:text-primary dark:hover:shadow-none">
                   <span className="mr-3">
                     <svg
                       width="20"
@@ -205,15 +205,15 @@ const SignIn = () => {
                     </svg>
                   </span>
                   Sign in with Google
-                </button>
+                </button> */}
 
-                <div className="mb-8 flex items-center justify-center">
+                {/* <div className="mb-8 flex items-center justify-center">
                   <span className="hidden h-[1px] w-full max-w-[70px] bg-body-color/50 sm:block"></span>
                   <p className="w-full px-5 text-center text-base font-medium text-body-color">
                     Or, sign in with your email or username
                   </p>
                   <span className="hidden h-[1px] w-full max-w-[70px] bg-body-color/50 sm:block"></span>
-                </div>
+                </div> */}
                 <div className="mb-8 flex justify-center md:mb-12 lg:mb-16 mt-10">
                   <span
                     onClick={() => setIsEmail(true)}
@@ -314,9 +314,10 @@ const SignIn = () => {
                   </div>
                   <Svg1 />
                   <div className="mb-6">
-                    <button className="shadow-submit dark:shadow-submit-dark flex w-full items-center justify-center rounded-sm bg-primary px-9 py-4 text-base font-medium text-white duration-300 hover:bg-primary/90"
+                    <button
+                      className="shadow-submit dark:shadow-submit-dark flex w-full items-center justify-center rounded-sm bg-primary px-9 py-4 text-base font-medium text-white duration-300 hover:bg-primary/90"
                       onClick={handleSignIn}
-                      >
+                    >
                       Sign in
                     </button>
                   </div>

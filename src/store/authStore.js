@@ -10,8 +10,10 @@ export const useAuthStore = create(
       refreshToken: null,
       isAuthenticated: false,
       rememberMe: false,
+       userProfile: null, 
+      setUserProfile: (profile) => set({ userProfile: profile }),
 
-      login: (accessToken, refreshToken, role, rememberMe) => {
+      login: (accessToken, refreshToken, role,id, rememberMe) => {
         set({ accessToken, refreshToken, role, isAuthenticated: true, rememberMe });
 
         if (rememberMe) {
@@ -19,6 +21,8 @@ export const useAuthStore = create(
         } else {
           localStorage.removeItem("refreshToken");
         }
+        localStorage.setItem("UserRole",role)
+        localStorage.setItem("UserId",id)
       },
 
       logout: () => {
@@ -32,6 +36,7 @@ export const useAuthStore = create(
         localStorage.removeItem("refreshToken");
       },
 
+      
       isTokenExpired: () => {
         const token = get().accessToken;
         if (!token) return true; // Token yoksa süresi dolmuş demektir.
@@ -58,6 +63,8 @@ export const useAuthStore = create(
         role: state.role,
         isAuthenticated: state.isAuthenticated,
         rememberMe: state.rememberMe,
+        userProfile: state.userProfile,
+        setUserProfile:state.setUserProfile
       }),
     }
   )

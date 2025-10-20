@@ -33,11 +33,11 @@ const RelatedPost = ({ startup }) => {
         }).format(date);
         setStartDate(formattedDate);
       } else {
-        console.error("Geçersiz tarih formatı:", startup?.startupStartDate);
-        setStartDate("Geçersiz Tarih");
+        console.error("Invalid Date:", startup?.startupStartDate);
+        setStartDate("Invalid Date");
       }
     } else {
-      setStartDate("Tarih Bulunamadı");
+      setStartDate("Date not found");
     }
   }, [startup?.startupStartDate]);
 

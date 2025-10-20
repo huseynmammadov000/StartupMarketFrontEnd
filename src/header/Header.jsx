@@ -1,11 +1,16 @@
-import { useEffect, useState } from "react";//
-import { Link } from "react-router-dom";//
-import { useAuthStore } from "../store/authStore";//
-import { jwtDecode } from "jwt-decode";//
-import ThemeToggler from "./ThemeToggler";//
+import { useEffect, useState } from "react"; //
+import { Link } from "react-router-dom"; //
+import { useAuthStore } from "../store/authStore"; //
+import { jwtDecode } from "jwt-decode"; //
+import ThemeToggler from "./ThemeToggler"; //
 import menuData from "./menuData";
-
-const Header = () => {
+import ProfilePhoto from "../profile/ProfilePhoto";
+import DefaultProfilePicture from "@assets/default-profile-picture.png"; //
+import radarPng from "../assets/radar.png";
+import notificationBell from "../assets/notification-bell.png";
+const Header = ({ profileUrl,notificationCount }) => {
+  const [image, setImage] = useState(DefaultProfilePicture);
+  const { userProfile } = useAuthStore();
   const [role, setRole] = useState();
   const [navbarOpen, setNavbarOpen] = useState(false);
   const navbarToggleHandler = () => {
@@ -43,18 +48,18 @@ const Header = () => {
   };
 
   useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    if (!token) return;
+    const roleUser = localStorage.getItem("UserRole");
+    setRole(roleUser);
+    console.log("IMgae", image);
+  }, []);
 
-    try {
-      const decoded = jwtDecode(token);
-      setRole(decoded.role);
-      console.log("ROLEEE", role);
-    } catch (err) {
-      console.error("Header role decode error:", err);
-      setRole(null);
+  useEffect(() => {
+    if (profileUrl) {
+      setImage(profileUrl);
     }
-  }, [role]);
+  }, [profileUrl]);
+
+  
 
   return (
     <>
@@ -164,16 +169,36 @@ const Header = () => {
               <div className="flex items-center justify-end pr-16 lg:pr-0">
                 {isAuthenticated && !isTokenExpired() ? (
                   <>
-                    <Link to="/notifications" className="px-4 py-2 text-white">
-                      notifications
-                    </Link>
-                    {role === 1 && (
+                    <div className="relative">
+                      <Link to="/notifications">
+                        <img
+                          src={notificationBell}
+                          alt="notification bell"
+                          className="object-cover w-7 h-7 rounded-full"
+                        />
+                        {notificationCount > 0 && (
+                          <span className="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                            {notificationCount}
+                          </span>
+                        )}
+                      </Link>
+                    </div>
+                    {(role === "Investor" || role === "investor") && (
                       <Link to="/radar" className="px-4 py-2 text-white">
-                        radar
+                        <img
+                          src={radarPng}
+                          alt="radar"
+                          className="object-cover w-9 h-9 rounded-full"
+                        />
                       </Link>
                     )}
+
                     <Link to="/profile" className="px-4 py-2 text-white">
-                      prfile
+                      <img
+                        src={image || DefaultProfilePicture}
+                        alt="author"
+                        className="object-cover w-10 h-10 rounded-full"
+                      />
                     </Link>
                   </>
                 ) : (

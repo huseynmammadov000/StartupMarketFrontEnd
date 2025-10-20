@@ -7,6 +7,7 @@ import trashPng from "@assets/trash.png";//
 import FileUpload from "../common/FileUpload";//
 const baseUrl = jsonData.url;//
 
+import { motion } from "framer-motion";
 
 
 const FileUploadModal = ({

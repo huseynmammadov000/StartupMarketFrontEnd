@@ -1,30 +1,29 @@
 import { useEffect, useState } from "react";
-import SectionTitle from "../common/SectionTitle";//
-import { useFetchWithAuth } from "../utils/fetchWithAuth";//
-import SingleStartup from "./SingleStartup";//
-import { useLoading } from "../../LoadingContext";//
-import CustomPagination from "../common/CustomPagination";//
+import SectionTitle from "../common/SectionTitle"; //
+import { useFetchWithAuth } from "../utils/fetchWithAuth"; //
+import SingleStartup from "./SingleStartup"; //
+import { useLoading } from "../../LoadingContext"; //
+import CustomPagination from "../common/CustomPagination"; //
+import { useNavigate } from "react-router-dom";
 
 const HomeStartups = () => {
   const [startupData, setStartupData] = useState([]);
   const [page, setPage] = useState(1);
   const [paginationMeta, setPaginationMeta] = useState({ totalPages: 1 });
   const { setLoading } = useLoading();
+  const navigate = useNavigate();
 
   const { fetchWithAuth } = useFetchWithAuth();
   const fetchStartups = async () => {
     setLoading(true);
 
     try {
-      const response = await fetchWithAuth(
-        `/Startup/get-home-startups `,
-        {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
+      const response = await fetchWithAuth(`/Startup/get-home-startups `, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
 
       if (!response.ok) {
         throw new Error("Failed to fetch startup data");
@@ -39,9 +38,9 @@ const HomeStartups = () => {
     }
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     fetchStartups();
-  },[])
+  }, []);
 
   return (
     <section
@@ -49,12 +48,19 @@ const HomeStartups = () => {
       className="bg-gray-light dark:bg-bg-color-dark py-16 md:py-20 lg:py-28"
     >
       <div className="container">
-        <div className="flex flex-col md:flex-row">
+        <div className="flex flex-col items-center text-center">
           <SectionTitle
-            title="Our Latest Blogs"
-            paragraph="There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form."
+            title="Last Startups"
+            paragraph="Create your own startup and join us"
             center
           />
+
+          <button
+            className="text-primary hover:underline -mt-16 mb-10"
+            onClick={() => navigate("/startups")}
+          >
+            View All
+          </button>
         </div>
 
         <div className="flex flex-col md:flex-row  gap-8">

@@ -12,7 +12,7 @@ const Video = () => {
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-black dark:text-white">We are ready to help</h2>
           <p className="text-gray-600 mt-4">
-            There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form.
+          
           </p>
         </div>
 

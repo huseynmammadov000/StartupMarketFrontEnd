@@ -1,47 +1,46 @@
-import closeIcon from "@assets/close.png";//
-import errorIcon from "@assets/error.png";//
-import successIcon from "@assets/checkmark.png";//
-import { useEffect, useState } from "react";//
-import { useFetchWithAuth } from "../utils/fetchWithAuth";//
-import DefaultStartupPicture from "@assets/no-image.jpg";//
-import StartupPhoto from "../startup/StartupPhoto";//
-import { toast } from "react-toastify";//
-import { useLoading } from "../../LoadingContext";//
-import FileUploadModal from "../modals/FileUploadModal";//
-import useSaveStartupPhoto from "../startup/hooks/useSaveStartupPhoto";//
-import { useParams } from "react-router-dom";//
-import StartupForm1 from "../startup/StartupForm1";//
-import StartupForm2 from "../startup/StartupForm2";//
-
+import closeIcon from "@assets/close.png"; //
+import errorIcon from "@assets/error.png"; //
+import successIcon from "@assets/checkmark.png"; //
+import { useEffect, useState } from "react"; //
+import { useFetchWithAuth } from "../utils/fetchWithAuth"; //
+import DefaultStartupPicture from "@assets/no-image.jpg"; //
+import StartupPhoto from "../startup/StartupPhoto"; //
+import { toast } from "react-toastify"; //
+import { useLoading } from "../../LoadingContext"; //
+import FileUploadModal from "../modals/FileUploadModal"; //
+import { useNavigate, useParams } from "react-router-dom"; //
+import StartupForm1 from "../startup/StartupForm1"; //
+import StartupForm2 from "../startup/StartupForm2"; //
+import updatePhoto from "./hooks/updatePhoto"
 import jsonData from "../baseUrl.json";
 
 const baseUrl = jsonData.url;
 
 const EditStartupPage = () => {
+  const navigate = useNavigate();
   const { id } = useParams();
   const { setLoading } = useLoading();
   const [startupId, setStartupId] = useState(id);
   const { fetchWithAuth } = useFetchWithAuth();
-  const [image, setImage] = useState(DefaultStartupPicture);
+  const [photo, setPhoto] = useState(null);
   const [files, setFiles] = useState([]);
   const [prevFiles, setPrevFiles] = useState([]);
   const [isSocialMedias, setIsSocialMedias] = useState(false);
   const [categoryPhase, setCategoryPhase] = useState([]);
   const [categoryEmployeeCount, setCategoryEmployeeCount] = useState([]);
   const [categorySector, setCategorySector] = useState([]);
-  const { savePhoto } = useSaveStartupPhoto({ fetchWithAuth, startupId });
+  const { saveUpdatePhoto } = updatePhoto({ fetchWithAuth, startupId });
 
-  const [socialMedias,setSocialMedias] = useState([])
-  console.log("Socia",socialMedias);
+  const [socialMedias, setSocialMedias] = useState([]);
   const [formData, setFormData] = useState({
-    id:null,
+    id: null,
     startupName: "",
     startupSlogan: "",
     startupDescription: "",
     coverPhotoPath: null,
     startupAddress: null,
     startupStartDate: null,
-    socialMediaId:null,
+    socialMediaId: null,
     startupWebAddress: null,
     categoryStartupPhaseId: null,
     categoryStartupEmployeeCountId: null,
@@ -53,10 +52,11 @@ const EditStartupPage = () => {
     facebook: null,
     linkedin: null,
     isActive: false,
-    entrepreneurId:null
+    entrepreneurId: null,
   });
 
   const [isActiveStartup, setIsActiveStartup] = useState(false);
+  console.log("ISdfa",isActiveStartup);
 
   const handleYesClick = () => {
     setIsActiveStartup(true);
@@ -71,7 +71,9 @@ const EditStartupPage = () => {
       ...prevData,
       isActive: isActiveStartup,
     }));
+
   }, [isActiveStartup]);
+
 
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -81,8 +83,22 @@ const EditStartupPage = () => {
 
   useEffect(() => {
     const fetchStartup = async () => {
-      const response = await fetchWithAuth(
-        `/Startup/${id}`,
+      const response = await fetchWithAuth(`/Startup/${id}`, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      setFormData(data);
+      setStartupId(id);
+      setPrevFiles(data.filePaths);
+    setIsActiveStartup(data.isActive)
+
+      const socialMediaResponse = await fetchWithAuth(
+        `/SocialMedia/get-social-medias-by-id?id=${data.socialMediaId}`,
         {
           method: "GET",
           headers: {
@@ -91,35 +107,36 @@ const EditStartupPage = () => {
         }
       );
 
-      const data = await response.json();
-
-      setFormData(data);
-      setStartupId(id)
-      setPrevFiles(data.filePaths);
-      
-
-      const socialMediaResponse = await fetchWithAuth(`/SocialMedia/get-social-medias-by-id?id=${data.socialMediaId}`,
-        {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-            },
-          }
-      );
-
       const socialMediaData = await socialMediaResponse.json();
 
-      setSocialMedias(socialMediaData)
-      if(socialMediaData !== null){
-        setIsSocialMedias(true)
+      setSocialMedias(socialMediaData);
+      if (socialMediaData !== null) {
+        setIsSocialMedias(true);
       }
     };
 
-
     fetchStartup();
-
-   
   }, []);
+
+  const uploadCoverPhoto = async (imageFile, startupId) => {
+    try {
+      const formData = new FormData();
+      formData.append("photo", imageFile); // File/Blob object olmalıdır
+
+      const response = await fetchWithAuth(
+        `/Startup/upload-startup-photo?startupId=${startupId}`,
+        {
+          method: "POST",
+          body: formData, // Content-Type yazma
+        }
+      );
+
+      if (!response.ok) throw new Error("Upload failed");
+      console.log("Upload successful");
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   const handleEdit = async () => {
     const missingFields = [];
@@ -132,6 +149,13 @@ const EditStartupPage = () => {
     if (!formData.categoryStartupSectorId) missingFields.push("Startup Sector");
     if (!formData.startupStartDate) missingFields.push("Startup Start Date");
 
+    // if (photo) {
+    //   setFormData((prev) => ({
+    //     ...prev,
+    //     coverPhotoPath: `${baseUrl.slice(0, -4)}/uploads/${photo}`,
+    //   }));
+    // }
+    // console.log("Fomrda", formData);
     if (missingFields.length > 0) {
       toast.error(`${missingFields.join(", ")} is required!`, {
         position: "top-center",
@@ -158,7 +182,9 @@ const EditStartupPage = () => {
       });
       return;
     }
-
+ 
+      // navigate("/profile")
+    
     try {
       const response = await fetchWithAuth(`/Startup`, {
         method: "PUT",
@@ -197,6 +223,10 @@ const EditStartupPage = () => {
           },
         });
       }
+       if (photo) {
+      await saveUpdatePhoto(photo);
+    }
+      navigate("/profile")
     } catch (error) {
       toast.error(error.message, {
         position: "top-center",
@@ -240,8 +270,8 @@ const EditStartupPage = () => {
         body: formDataFiles,
       });
 
-      if (image) {
-        await savePhoto(image);
+      if (photo) {
+        await saveUpdatePhoto(photo);
       }
     };
 
@@ -249,8 +279,8 @@ const EditStartupPage = () => {
   }, [startupId]);
 
   useEffect(() => {
-    setImage(
-      `${baseUrl.slice(0, -4)}/uploads/${formData?.coverPhotoPath}` ||
+    setPhoto(
+      `${baseUrl.slice(0, -4)}/uploads/${formData?.coverPhotoPath}` ??
         DefaultStartupPicture
     );
   }, [formData.coverPhotoPath]);
@@ -322,7 +352,7 @@ const EditStartupPage = () => {
                       <div className="mr-4">
                         <div className="relative h-20 w-28 overflow-hidden ">
                           <img
-                            src={image || DefaultStartupPicture}
+                            src={photo || DefaultStartupPicture}
                             alt="author"
                             className="object-cover w-full h-full"
                           />
@@ -350,8 +380,8 @@ const EditStartupPage = () => {
                           </div>
 
                           <StartupPhoto
-                            image={image}
-                            setImage={setImage}
+                            image={photo}
+                            setImage={setPhoto}
                             defaultImage={DefaultStartupPicture}
                           />
                           <StartupForm1

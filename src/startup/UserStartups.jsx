@@ -132,8 +132,8 @@ const UserStartups = () => {
           )}
 
           <SectionTitle
-            title="Our Latest Blogs"
-            paragraph="There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form."
+            title="Startups"
+            
             center
           />
           <div className="shadow-three dark:bg-gray-dark mb-32 mt-12 rounded-sm bg-white p-6 dark:shadow-none lg:mt-0 md:w-[30%] h-auto">

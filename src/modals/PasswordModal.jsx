@@ -8,6 +8,7 @@ import { toast } from "react-toastify";//
 import warnIcon from "@assets/warnIcon.png";//
 import closeIcon from "@assets/close.png";//
 import successIcon from "@assets/checkmark.png";//
+import { motion } from "framer-motion";
 
 const PasswordModal = ({ isOpen, onClose }) => {
   const { theme } = "dark";

@@ -1,22 +1,22 @@
 
-import InstagramLogo1 from "@assets/socialMedias/instagramLight.png";
-import InstagramLogo2 from "@assets/socialMedias/instagramDark.png";
+import InstagramLogo2 from "@assets/socialMedias/instagramLight.png";
+import InstagramLogo1 from "@assets/socialMedias/instagramDark.png";
 
 
-import FaceLogo2 from "@assets/socialMedias/facebookLight2.png";
-import FaceLogo1 from "@assets/socialMedias/facebookDark.png";
+import FaceLogo1 from "@assets/socialMedias/facebookLight2.png";
+import FaceLogo2 from "@assets/socialMedias/facebookDark.png";
 
-import LinkedinLogo2 from "@assets/socialMedias/linkedinLight.png"
-import LinkedinLogo1 from "@assets/socialMedias/linkedinDark.png"
+import LinkedinLogo1 from "@assets/socialMedias/linkedinLight.png"
+import LinkedinLogo2 from "@assets/socialMedias/linkedinDark.png"
 
-import XLogo2 from "@assets/socialMedias/XDark.png"
-import XLogo1 from "@assets/socialMedias/XLight.png"
+import XLogo1 from "@assets/socialMedias/XDark.png"
+import XLogo2 from "@assets/socialMedias/XLight.png"
 
-import TikTokLogo2 from "@assets/socialMedias/tik-tokDark.png"
-import TikTokLogo1 from "@assets/socialMedias/tik-tokLight.png"
+import TikTokLogo1 from "@assets/socialMedias/tik-tokDark.png"
+import TikTokLogo2 from "@assets/socialMedias/tik-tokLight.png"
 
-import YoutubeLogo2 from "@assets/socialMedias/youtubeDark.png"
-import YoutubeLogo1 from "@assets/socialMedias/youtubeLight.png"
+import YoutubeLogo1 from "@assets/socialMedias/youtubeDark.png"
+import YoutubeLogo2 from "@assets/socialMedias/youtubeLight.png"
 
 
 

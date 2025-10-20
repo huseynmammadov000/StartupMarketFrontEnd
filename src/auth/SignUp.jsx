@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";//
-import { Link, useNavigate } from "react-router-dom";//
-import { toast } from "react-toastify";//
-import warnIcon from "@assets/warnIcon.png";//
-import closeIcon from "@assets/close.png"//
-import errorIcon from "@assets/error.png";//
-import successIcon from "@assets/checkmark.png";//
-import jsonData from "../baseUrl.json";//
-import { useAuthStore } from "../store/authStore";//
+import React, { useEffect, useState } from "react"; //
+import { Link, useNavigate } from "react-router-dom"; //
+import { toast } from "react-toastify"; //
+import warnIcon from "@assets/warnIcon.png"; //
+import closeIcon from "@assets/close.png"; //
+import errorIcon from "@assets/error.png"; //
+import successIcon from "@assets/checkmark.png"; //
+import jsonData from "../baseUrl.json"; //
+import { useAuthStore } from "../store/authStore"; //
 
 const baseUrl = jsonData.url;
 
@@ -35,8 +35,6 @@ const SignUp = () => {
     setFormData((prev) => ({ ...prev, phoneNumber: onlyNumbers }));
   };
   const handleSignUp = async () => {
-   
-
     let errorMessage = null;
 
     if (!formData.fullName) errorMessage = "Full Name is required";
@@ -68,7 +66,6 @@ const SignUp = () => {
         fontWeight: "bold",
         padding: "10px",
       },
-
     });
 
     if (errorMessage !== null) return;
@@ -103,8 +100,6 @@ const SignUp = () => {
           },
         });
       } else {
-     
-
         const data = await response.json();
         const { accessToken, refreshToken } = data;
 
@@ -154,13 +149,13 @@ const SignUp = () => {
           />
         ),
         closeButton: (
-            <img
-              src={closeIcon}
-              alt="Close"
-              className="absolute top-2 right-2 cursor-pointer"
-              style={{ width: 20, height: 20 }}
-            />
-          ),
+          <img
+            src={closeIcon}
+            alt="Close"
+            className="absolute top-2 right-2 cursor-pointer"
+            style={{ width: 20, height: 20 }}
+          />
+        ),
         style: {
           backgroundColor: "#101820",
           color: "#FFF",
@@ -171,17 +166,16 @@ const SignUp = () => {
     }
   };
 
-
-  useEffect(()=>{
+  useEffect(() => {
     setFormData((prev) => {
-        const updatedFormData = {
-          ...prev,
-          role: isEntrepreneur ? "entrepreneur" : "investor",
-        };
-        console.log("Güncellenmiş formData:", updatedFormData);
-        return updatedFormData;
-      });
-  },[isEntrepreneur])
+      const updatedFormData = {
+        ...prev,
+        role: isEntrepreneur ? "entrepreneur" : "investor",
+      };
+      console.log("Güncellenmiş formData:", updatedFormData);
+      return updatedFormData;
+    });
+  }, [isEntrepreneur]);
 
   return (
     <>
@@ -230,7 +224,7 @@ const SignUp = () => {
                     Investor
                   </span>
                 </div>
-                <button className="border-stroke dark:text-body-color-dark dark:shadow-two mb-6 flex w-full items-center justify-center rounded-sm border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-none transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-transparent dark:bg-[#2C303B] dark:hover:border-primary dark:hover:bg-primary/5 dark:hover:text-primary dark:hover:shadow-none">
+                {/* <button className="border-stroke dark:text-body-color-dark dark:shadow-two mb-6 flex w-full items-center justify-center rounded-sm border bg-[#f8f8f8] px-6 py-3 text-base text-body-color outline-none transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary dark:border-transparent dark:bg-[#2C303B] dark:hover:border-primary dark:hover:bg-primary/5 dark:hover:text-primary dark:hover:shadow-none">
                   <span className="mr-3">
                     <svg
                       width="20"
@@ -265,15 +259,14 @@ const SignUp = () => {
                     </svg>
                   </span>
                   Sign in with Google
-                </button>
+                </button> */}
 
-              
-                <div className="mb-8 flex items-center justify-center ">
+                {/* <div className="mb-8 flex items-center justify-center ">
                   <p className="w-full px-5 text-center text-base font-medium text-body-color">
                     Or, register with your email
                   </p>
                   <span className="hidden h-[1px] w-[full] max-w-[60px] bg-body-color/50 sm:block"></span>
-                </div>
+                </div> */}
                 <form>
                   <div className="lg:grid lg:grid-rows-2 gap-8 w-full">
                     <div className="mb-8">
@@ -497,7 +490,7 @@ const SignUp = () => {
                 </form>
 
                 <p className="text-center text-base font-medium text-body-color">
-                  Already using Startup?{" "}
+                  Already have an Account?{" "}
                   <Link to="/signin" className="text-primary hover:underline">
                     Sign in
                   </Link>

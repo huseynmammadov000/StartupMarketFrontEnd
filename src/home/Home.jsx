@@ -6,18 +6,16 @@ import SocialMedia from "../socialMedia/SocialMedia";
 import HomeStartups from "../startup/HomeStartups";
 import Hero from "./Hero";
 
-
 const Home = () => {
   return (
     <>
-        <Hero />
+      <Hero />
       <Features />
       <SocialMedia />
       <AboutSectionOne />
       <AboutSectionTwo />
       <Ecosystem />
       <HomeStartups />
-
     </>
   );
 };
